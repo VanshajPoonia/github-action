@@ -1,0 +1,60 @@
+name: failedThreshold before and after
+on: push
+permissions:
+  contents: read
+jobs:
+  main-v4021:
+    name: "main 0e5b202, Kubescape v4.0.21"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: kubescape/github-action@0e5b202e9e3d32623bb0449eb90220b06f583f49
+        with:
+          version: v4.0.21
+          files: fixture/pod.yaml
+          controls: C-0076
+          failedThreshold: 50
+  pr-v4021:
+    name: "PR f725b29, Kubescape v4.0.21"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: VanshajPoonia/github-action@f725b295dae1a18729ee68de874c65c04fc52fcb
+        with:
+          version: v4.0.21
+          files: fixture/pod.yaml
+          controls: C-0076
+          failedThreshold: 50
+  pr-v4012:
+    name: "PR f725b29, Kubescape v4.0.12"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: VanshajPoonia/github-action@f725b295dae1a18729ee68de874c65c04fc52fcb
+        with:
+          version: v4.0.12
+          files: fixture/pod.yaml
+          controls: C-0076
+          failedThreshold: 50
+  pr-v4011:
+    name: "PR f725b29, Kubescape v4.0.11"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: VanshajPoonia/github-action@f725b295dae1a18729ee68de874c65c04fc52fcb
+        with:
+          version: v4.0.11
+          files: fixture/pod.yaml
+          controls: C-0076
+          failedThreshold: 50
+  pr-v3021:
+    name: "PR f725b29, Kubescape v3.0.21"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: VanshajPoonia/github-action@f725b295dae1a18729ee68de874c65c04fc52fcb
+        with:
+          version: v3.0.21
+          files: fixture/pod.yaml
+          controls: C-0076
+          failedThreshold: 50
