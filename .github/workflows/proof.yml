@@ -47,14 +47,14 @@ jobs:
           files: fixture/pod.yaml
           controls: C-0076
           failedThreshold: 50
-  pr-v3021:
-    name: "PR f725b29, Kubescape v3.0.21"
+  pr-v3048:
+    name: "PR f725b29, Kubescape v3.0.48"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: VanshajPoonia/github-action@f725b295dae1a18729ee68de874c65c04fc52fcb
         with:
-          version: v3.0.21
+          version: v3.0.48
           files: fixture/pod.yaml
           controls: C-0076
           failedThreshold: 50
